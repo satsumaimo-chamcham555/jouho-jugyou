@@ -5,49 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>探索アルゴリズム対決</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday classroom, projected on a screen: big, clear, a little playful
+/* VOICE everyday classroom, projected on a screen: big, clear, cute
    IDEA a two-lane race track; each lane is the same sorted array, one runner per algorithm
    PICTURE the two arrays themselves, lit up step by step, with big comparison counters
-   COLOUR ice ground, ink text, hot pink = 線形探索, deep blue = 二分探索, green = found
-   TYPE M PLUS 1p (Japanese) + Space Grotesk for numbers
+   COLOUR cream ground, cocoa text, bright pink = 線形探索, berry = 二分探索, mint = found
+   TYPE Zen Maru Gothic (rounded Japanese) + Fredoka for numbers
    LAYOUT title + controls strip on top, two full-width lanes stacked, result banner below; stacks on phone */
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#4d6a76,#9cbac6);--lin:#ff2e7e;--linSoft:light-dark(#ffd3e3,#5a1d36);--bin:light-dark(#1d4fd8,#6f9bff);--binSoft:light-dark(#cfe0ff,#1c3570);--ok:#13a36b;--line:light-dark(#b9d6e1,#1d4c5e);--off:light-dark(#eef6f9,#0a2a37)}
+:root{color-scheme:light dark;--bg:light-dark(#fff6e9,#2a1620);--panel:light-dark(#fffdf8,#3a2030);--ink:light-dark(#4a2a35,#fbe9ee);--mute:light-dark(#8a6470,#d6b3bf);--lin:#ff6fa3;--linSoft:light-dark(#ffe1ec,#5c2840);--bin:light-dark(#a8326e,#f29bc6);--binSoft:light-dark(#f6d3e6,#5a2a48);--ok:#2fb38a;--line:light-dark(#f4cfdc,#5e3446);--off:light-dark(#fff3f6,#321b28);--head:light-dark(#ffd6e5,#4a2236)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--head);border-radius:0 0 32px 32px;margin-bottom:22px}
 .band{padding:clamp(16px,2.4vw,32px) max(3vw,16px)}
 .top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(28px,3.6vw,46px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
 .sub{margin:6px 0 0;color:var(--mute)}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .ctrl label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
-select,button,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px}
+select,button,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px}
 input[type=number]{width:7em}
 button{cursor:pointer;font-weight:700}
 button:hover{border-color:var(--ink)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--lin);outline-offset:2px}
-#go{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:7.5em}
-input[type=range]{width:9em;accent-color:var(--ink);height:44px}
+#go{background:var(--lin);color:#fff;border-color:var(--lin);min-width:7.5em;box-shadow:0 4px 0 color-mix(in srgb,var(--lin) 60%,#000)}
+input[type=range]{width:9em;accent-color:var(--lin);height:44px}
 .lanes{display:grid;gap:18px;padding-top:0}
-.lane{background:var(--panel);border-radius:18px;padding:18px 20px 20px;border:1.5px solid var(--line)}
+.lane{background:var(--panel);border-radius:28px;padding:20px 22px 22px;border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;margin-bottom:14px}
 .tag{font-weight:800;font-size:clamp(20px,2.2vw,28px);display:flex;align-items:center;gap:10px;white-space:nowrap}
 .tag i{width:16px;height:16px;border-radius:50%;display:inline-block}
 .lin .tag i{background:var(--lin)}.bin .tag i{background:var(--bin)}
-.say{color:var(--mute);font-size:16px;font-family:"Space Grotesk","M PLUS 1p",sans-serif}
+.say{color:var(--mute);font-size:16px;font-family:"Zen Maru Gothic",sans-serif;font-weight:500}
 .say b{color:var(--ink)}
 .cnt{text-align:right;white-space:nowrap;line-height:1}
-.cnt span{font:700 clamp(40px,5vw,64px)/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.cnt span{font:700 clamp(40px,5vw,64px)/1 "Fredoka",sans-serif;font-variant-numeric:tabular-nums}
 .cnt small{font-size:15px;color:var(--mute);margin-left:4px}
 .lin .cnt span{color:var(--lin)}.bin .cnt span{color:var(--bin)}
 .arr{display:grid;gap:4px}
-.c{position:relative;border-radius:6px;background:var(--off);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 clamp(14px,1.5vw,20px)/1 "Space Grotesk",sans-serif;cursor:pointer;transition:background .15s,opacity .15s,transform .15s}
+.c{position:relative;border-radius:12px;background:var(--off);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 clamp(14px,1.5vw,20px)/1 "Fredoka",sans-serif;cursor:pointer;transition:background .15s,opacity .15s,transform .15s}
 .c em{font-style:normal;font-size:11px;font-weight:500;color:var(--mute);margin-top:4px}
 .big .c{aspect-ratio:1/1.15}
-.small .c{aspect-ratio:1;border-width:0;border-radius:2px;font-size:0}
+.small .c{aspect-ratio:1;border-width:0;border-radius:50%;font-size:0}
 .small .c em{display:none}
 .c.tgt{box-shadow:inset 0 0 0 3px var(--ok)}
 .lin .c.seen{background:var(--linSoft);opacity:.65}
@@ -58,10 +59,10 @@ input[type=range]{width:9em;accent-color:var(--ink);height:44px}
 .c.found{background:var(--ok)!important;color:#fff!important;opacity:1!important;transform:translateY(-4px)}
 .c.now em,.c.found em{color:#fff}
 .small .c.now,.small .c.found{transform:none}
-.mark{position:absolute;top:-20px;font:700 12px/1 "Space Grotesk",sans-serif;color:var(--bin)}
+.mark{position:absolute;top:-20px;font:600 13px/1 "Fredoka",sans-serif;color:var(--bin)}
 .small .mark{display:none}
-.res{margin:0 max(3vw,16px) 28px;padding:18px 22px;border-radius:18px;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:clamp(18px,2vw,24px);font-weight:700;min-height:72px}
-.res .k{font:700 1.4em/1 "Space Grotesk",sans-serif}
+.res{margin:0 max(3vw,16px) 28px;padding:18px 26px;border-radius:28px;background:var(--bin);color:#fff;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:clamp(18px,2vw,24px);font-weight:700;min-height:72px}
+.res .k{font:700 1.4em/1 "Fredoka",sans-serif}
 .res .note{font-weight:500;font-size:16px;opacity:.8}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
 .legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--k)}
